@@ -1,0 +1,28 @@
+erDiagram
+    AUTHORS ||--o{ BOOKS : writes
+    BOOKS ||--o{ LOANS : appears_in
+    MEMBERS ||--o{ LOANS : borrows
+
+    AUTHORS {
+        INTEGER author_id PK
+        TEXT author_name UK
+    }
+    BOOKS {
+        INTEGER book_id PK
+        TEXT title
+        TEXT genre
+        INTEGER published_year
+        INTEGER author_id FK
+    }
+    MEMBERS {
+        INTEGER member_id PK
+        TEXT name
+        TEXT email UK
+    }
+    LOANS {
+        INTEGER loan_id PK
+        INTEGER book_id FK
+        INTEGER member_id FK
+        TEXT loan_date
+        TEXT return_date
+    }
